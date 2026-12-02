@@ -152,6 +152,7 @@ window.closeModal = function(modalId) {
     modal.classList.remove('active');
     document.body.style.overflow = '';
   }
+  clearLegalHash();
 };
 
 // モーダル外枠クリックで閉じる
@@ -159,8 +160,27 @@ document.addEventListener('click', (e) => {
   if (e.target.classList.contains('modal-overlay')) {
     e.target.classList.remove('active');
     document.body.style.overflow = '';
+    clearLegalHash();
   }
 });
+
+// URL の #tokushoho / #privacy で、特商法・プライバシーポリシーのモーダルを開く（他サイトからのリンク用）
+const LEGAL_HASH_MODALS = { '#tokushoho': 'modal-tokushoho', '#privacy': 'modal-privacy' };
+function openLegalFromHash() {
+  const modalId = LEGAL_HASH_MODALS[window.location.hash];
+  if (!modalId) return;
+  // 別の法務モーダルが開いていれば閉じてから開く
+  Object.values(LEGAL_HASH_MODALS).forEach((id) => document.getElementById(id)?.classList.remove('active'));
+  window.openModal(modalId);
+}
+// 閉じたらアドレスバーの #… を消す（同じリンクでもう一度開けるように。履歴は増やさない）
+function clearLegalHash() {
+  if (LEGAL_HASH_MODALS[window.location.hash]) {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+}
+window.addEventListener('hashchange', openLegalFromHash);
+openLegalFromHash();
 
 // ====== Template Selection & Checkout ======
 window.buildRegisterUrl = function(templateId) {
