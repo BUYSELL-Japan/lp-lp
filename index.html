@@ -76,15 +76,32 @@
     "serviceType": "多言語ホームページ自動生成サービス",
     "name": "Landy",
     "alternateName": "ランディー",
-    "description": "飲食店向けに英語・韓国語・繁体中文の多言語ホームページを自動生成し、セルフで運用できるサービスです。初期費用¥49,800（税込）と月額¥1,980（税込）で提供。",
+    "description": "飲食店向けに英語・韓国語・繁体中文の多言語ホームページを自動生成し、セルフで運用できるサービスです。初期費用¥49,800（税込）と、月額¥1,980（税込）または年額¥19,800（税込）で提供。",
     "areaServed": "JP",
-    "offers": {
-      "@type": "Offer",
-      "name": "スタンダードプラン",
-      "price": "49800",
-      "priceCurrency": "JPY",
-      "description": "初期費用¥49,800、月額¥1,980（税込）で多言語LP（英語・韓国語・繁体中文・日本語）をAIで自動生成し運用できるプラン。"
-    },
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "スタンダードプラン（月額プラン）",
+        "price": "49800",
+        "priceCurrency": "JPY",
+        "description": "初期費用¥49,800（税込・お申し込み時に1回のみ）＋月額¥1,980（税込）で多言語LP（英語・韓国語・繁体中文・日本語）をAIで自動生成し運用できるプラン。",
+        "priceSpecification": [
+          { "@type": "UnitPriceSpecification", "name": "初期費用（お申し込み時に1回のみ）", "price": "49800", "priceCurrency": "JPY", "valueAddedTaxIncluded": true },
+          { "@type": "UnitPriceSpecification", "name": "月額プラン", "price": "1980", "priceCurrency": "JPY", "valueAddedTaxIncluded": true, "billingDuration": "P1M", "unitCode": "MON", "referenceQuantity": { "@type": "QuantitativeValue", "value": 1, "unitCode": "MON" } }
+        ]
+      },
+      {
+        "@type": "Offer",
+        "name": "スタンダードプラン（年額プラン）",
+        "price": "49800",
+        "priceCurrency": "JPY",
+        "description": "初期費用¥49,800（税込・お申し込み時に1回のみ）＋年額¥19,800（税込）。月額払い（年間¥23,760）より¥3,960お得（2か月分無料）。",
+        "priceSpecification": [
+          { "@type": "UnitPriceSpecification", "name": "初期費用（お申し込み時に1回のみ）", "price": "49800", "priceCurrency": "JPY", "valueAddedTaxIncluded": true },
+          { "@type": "UnitPriceSpecification", "name": "年額プラン", "price": "19800", "priceCurrency": "JPY", "valueAddedTaxIncluded": true, "billingDuration": "P1Y", "unitCode": "ANN", "referenceQuantity": { "@type": "QuantitativeValue", "value": 1, "unitCode": "ANN" } }
+        ]
+      }
+    ],
     "provider": {
       "@type": "Organization",
       "@id": "https://neural-seeds.com/#organization",
@@ -997,7 +1014,14 @@
     <div style="margin-bottom: 3.5rem;">
       <p style="font-size: 1.1rem; color: #64748b; margin: 0 0 0.5rem 0; font-weight: 600;">月額費用</p>
       <div style="font-size: 4rem; font-weight: 900; line-height: 1; color: #0d9488;">¥1,980<span style="font-size: 1.2rem; font-weight: normal; color: #64748b;">（税込）</span></div>
+      <p style="font-size: 1.05rem; color: #0f766e; margin: 1rem 0 0 0; font-weight: 700;">または 年額 ¥19,800（税込）— 月額払いより ¥3,960 お得（2か月分無料）</p>
     </div>
+
+    <ul style="list-style: none; max-width: 520px; margin: 0 auto 3rem auto; padding: 0.75rem 1rem; text-align: left; font-size: 0.85rem; line-height: 1.7; color: #64748b; background: #f8fafc; border-radius: 8px;">
+      <li>※ 初期費用 ¥49,800（税込）は、お申し込み時に1回のみです。</li>
+      <li>※ お支払い済みの料金は、返金できません。</li>
+      <li>※ 解約後も、現在の契約期間の末日まで利用できます。契約期間の終了後は公開が停止され、一定期間後にデータが削除されます。</li>
+    </ul>
 
     <div style="max-width: 480px; margin: 0 auto; text-align: left;">
       <h4 style="font-size: 1.15rem; font-weight: 700; color: #1f2937; margin-bottom: 1.5rem; text-align: center;">この料金で得られること</h4>
@@ -1377,14 +1401,16 @@
 
         <h3>第3条（料金および支払い）</h3>
         <p>
-          1. 本サービスの利用料金は以下のとおりです。<br>
-          　・初期費用：¥49,800（税込）<br>
-          　・月額料金：¥1,980（税込）<br>
-          2. 支払いはクレジットカードによる決済とします。初期費用はお申し込み時に一括決済、月額料金は継続課金となります。<br>
-          3. 支払い時期は、初期費用はお申し込み時、月額料金は初期費用の決済日から起算して毎月同日に自動決済されます。<br>
-          4. 本サービスの月額プランはいつでも解約が可能です。管理画面またはお問い合わせ窓口から解約手続きを行うことで、次回以降の継続課金が停止されます。<br>
+          1. 本サービスの利用料金は以下のとおりです（すべて税込）。<br>
+          　・初期費用：¥49,800（お申し込み時に1回のみお支払いいただきます）<br>
+          　・月額プラン：¥1,980／月<br>
+          　・年額プラン：¥19,800／年<br>
+          2. 支払いはクレジットカードによる決済とします。初期費用はお申し込み時に決済され、選択したプランの料金は初回決済後、解約手続きが行われるまで自動更新による継続課金となります。<br>
+          3. 支払い時期は、初期費用および初回のプラン料金はお申し込み時とします。以降、月額プランは毎月、年額プランは毎年、初回決済日と同日（該当する日がない場合はその月の末日）に自動で更新・決済されます。<br>
+          4. 本サービスはいつでも解約が可能です。管理画面またはお問い合わせ窓口から解約手続きを行うことで、次回以降の自動更新および継続課金が停止されます。<br>
           5. 解約手続き完了後も、現在の契約期間の末日までは本サービスをご利用いただけます。契約期間終了後、作成されたホームページの公開は停止され、一定期間経過後にデータは削除されます。<br>
-          6. 支払いが完了した初期費用および月額料金の日割りでの返金は、原則として行いません。
+          6. 決済が完了した初期費用およびプラン料金は、返金いたしません。年額プランを契約期間の途中で解約した場合も、残りの期間分の返金（月割り・日割りを含む）は行いません。<br>
+          7. 当社は、年額プランの自動更新日の前に、登録されたメールアドレスへ更新のお知らせを送ります。
         </p>
 
         <h3>第4条（利用開始・システムの不具合対応）</h3>
@@ -1579,20 +1605,22 @@
           <dt>販売価格</dt>
           <dd>
             ・初期費用：¥49,800（税込）<br>
-            ・月額料金：¥1,980（税込）
+            ・月額プラン：¥1,980（税込）／月<br>
+            ・年額プラン：¥19,800（税込）／年（月額プランの12か月分より¥3,960お得）<br>
+            ※初期費用は、いずれのプランでもお申し込み時に1回のみお支払いいただきます。
           </dd>
 
           <dt>支払い方法</dt>
           <dd>クレジットカード決済</dd>
 
           <dt>支払い時期</dt>
-          <dd>初期費用はお申し込み時、月額料金はお申し込み日を起算日として毎月自動決済されます。</dd>
+          <dd>初期費用および初回のプラン料金はお申し込み時。以降、月額プランは毎月、年額プランは毎年、初回決済日と同日（該当する日がない場合はその月の末日）に自動で更新・決済されます。</dd>
 
           <dt>サービス提供時期</dt>
           <dd>お申し込み・決済完了後、即時ご利用いただけます。</dd>
 
           <dt>返品・キャンセル・解約について</dt>
-          <dd>サービスの性質上、決済完了後の初期費用および支払い済みの月額料金の返金（日割り計算を含む）は原則としてお受けしておりません。<br>月額プランはいつでも解約可能であり、解約手続きを行った月の末日までサービスをご利用いただけます。</dd>
+          <dd>決済が完了した初期費用およびプラン料金は、返金いたしません。年額プランを契約期間の途中で解約した場合も、残りの期間分の返金（月割り・日割りを含む）は行いません。<br>いずれのプランもいつでも解約でき、解約手続き完了後も、現在の契約期間の末日までサービスをご利用いただけます。</dd>
 
           <dt>動作環境</dt>
           <dd>最新バージョンのGoogle Chrome、Safari、Firefox、Microsoft Edgeにて動作確認しております。</dd>
