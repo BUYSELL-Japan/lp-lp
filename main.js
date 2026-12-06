@@ -164,8 +164,8 @@ document.addEventListener('click', (e) => {
   }
 });
 
-// URL の #tokushoho / #privacy で、特商法・プライバシーポリシーのモーダルを開く（他サイトからのリンク用）
-const LEGAL_HASH_MODALS = { '#tokushoho': 'modal-tokushoho', '#privacy': 'modal-privacy' };
+// URL の #tokushoho / #privacy / #terms で、特商法・プライバシーポリシー・利用規約のモーダルを開く（他サイトからのリンク用）
+const LEGAL_HASH_MODALS = { '#tokushoho': 'modal-tokushoho', '#privacy': 'modal-privacy', '#terms': 'modal-tos' };
 function openLegalFromHash() {
   const modalId = LEGAL_HASH_MODALS[window.location.hash];
   if (!modalId) return;
