@@ -2836,3 +2836,13 @@ input:checked + .slider:before {
   .ap-bubble { left: 14px; }
   .hero-bg-overlay { background: linear-gradient(to bottom, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.86) 44%, rgba(255,255,255,0.55) 62%, rgba(255,255,255,0.35) 100%); }
 }
+
+/* ===== Concept（ヒーロー直後：ホームページはチラシ、APは店員） ===== */
+#concept { position: relative; z-index: 2; background: var(--color-bg); text-align: center; }
+.concept-inner { max-width: 760px; margin-inline: auto; }
+.concept-title { font-size: clamp(1.6rem, 4vw, 2.75rem); font-weight: 900; line-height: 1.45; letter-spacing: -0.02em; color: #0f172a; text-wrap: balance; word-break: auto-phrase; margin-bottom: var(--space-8); }
+.concept-lead { font-size: var(--font-size-lg); line-height: 1.9; color: #1e293b; font-weight: 500; max-width: 34em; margin-inline: auto; text-wrap: pretty; word-break: auto-phrase; }
+@media (max-width: 768px) {
+  .concept-title { font-size: clamp(1.15rem, 5.2vw, 1.75rem); margin-bottom: var(--space-6); }
+  .concept-lead { font-size: var(--font-size-base); line-height: 1.85; }
+}
