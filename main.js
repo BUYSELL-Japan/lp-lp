@@ -2,25 +2,27 @@
 // Landy LP - Rich Interactions
 // ===================================
 
-// --- Initialize AOS (Animate on Scroll) ---
-document.addEventListener('DOMContentLoaded', () => {
-  AOS.init({
-    duration: 800,
-    easing: 'ease-out-cubic',
-    once: true,
-    offset: 50,
-  });
-});
+// 動きを減らす設定（OS の設定）。true のときは、動きと自動切り替えを全て止める
+const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// --- Header Scroll Effect ---
+// --- スクロールで、見出しと段落が下から淡く現れる ---
+// IntersectionObserver がない環境・動きを減らす設定のときは、何もしない（最初から表示）
+(function initReveal() {
+  const items = document.querySelectorAll('[data-reveal]');
+  if (!items.length || reduceMotion || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('js-reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-in');
+      io.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  items.forEach((el) => io.observe(el));
+})();
+
+// --- Header（アンカーリンクの位置合わせに高さを使う） ---
 const header = document.getElementById('header');
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 20) {
-    header.classList.add('scrolled');
-  } else {
-    header.classList.remove('scrolled');
-  }
-});
 
 // --- Mobile Menu Toggle ---
 const mobileToggle = document.getElementById('mobileMenuToggle');
@@ -56,73 +58,8 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     if (target) {
       const headerHeight = header.offsetHeight;
       const top = target.getBoundingClientRect().top + window.scrollY - headerHeight;
-      window.scrollTo({ top, behavior: 'smooth' });
+      window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
     }
-  });
-});
-
-// --- Parallax Effect on Scroll ---
-const parallaxElements = document.querySelectorAll('.parallax-item');
-const heroBg = document.querySelector('.hero-bg-img');
-
-window.addEventListener('scroll', () => {
-  const scrolled = window.scrollY;
-  
-  // Hero Background Parallax
-  if (heroBg && scrolled < window.innerHeight) {
-    heroBg.style.transform = `scale(1.05) translateY(${scrolled * 0.4}px)`;
-  }
-  
-  // Custom Element Parallax
-  parallaxElements.forEach(el => {
-    const speed = parseFloat(el.getAttribute('data-speed')) || 2;
-    const rect = el.getBoundingClientRect();
-    const windowHeight = window.innerHeight;
-    
-    // Only animate if in viewport
-    if (rect.top < windowHeight && rect.bottom > 0) {
-      // Calculate progress of element through viewport (0 to 1)
-      const elementHeight = rect.height;
-      const scrollTotal = windowHeight + elementHeight;
-      const scrollProgress = (windowHeight - rect.top) / scrollTotal;
-      
-      // Calculate offset: centers the element at progress 0.5
-      // yPos = (progress - 0.5) * speed * 50
-      const yPos = (scrollProgress - 0.5) * speed * 30;
-      el.style.transform = `translateY(${yPos}px)`;
-    }
-  });
-});
-
-// --- FAQ Accordion ---
-document.querySelectorAll('.faq-question').forEach(button => {
-  button.addEventListener('click', () => {
-    const item = button.closest('.faq-item');
-    const isExpanded = button.getAttribute('aria-expanded') === 'true';
-
-    // Toggle current
-    if (!isExpanded) {
-      button.setAttribute('aria-expanded', 'true');
-      item.classList.add('active');
-    } else {
-      button.setAttribute('aria-expanded', 'false');
-      item.classList.remove('active');
-    }
-  });
-});
-
-// --- Mouse Move Parallax (Section Graphics) ---
-const body = document.querySelector('body');
-const ctaCircles = document.querySelectorAll('.cta-bg-elements .circle');
-
-body.addEventListener('mousemove', (e) => {
-  const x = e.clientX / window.innerWidth;
-  const y = e.clientY / window.innerHeight;
-
-  // Movement for final CTA background circles
-  ctaCircles.forEach((circle, index) => {
-     const mod = index === 0 ? -30 : 40;
-     circle.style.transform = `translate(${x * mod}px, ${y * mod}px)`;
   });
 });
 
@@ -346,7 +283,9 @@ window.toggleFaqMore = function() {
   }
 };
 
-// --- ヒーローの答えのカード：言語のチップを押すと、その言語の表示例に切り替える ---
+// --- ヒーローの答えのカード：言語のボタンを押すと、その言語の表示例に切り替える ---
+// 画面に入ったら、日本語→English→繁體中文→한국어 の順に 3 秒おきに自動で切り替える。
+// ボタンを押したら自動切り替えは止める。動きを減らす設定のときは自動切り替えをしない。
 (function initApDemo() {
   const root = document.querySelector('.ap-demo');
   if (!root) return;
@@ -358,22 +297,61 @@ window.toggleFaqMore = function() {
   };
   const nameEl = root.querySelector('.ap-name');
   const descEl = root.querySelector('.ap-desc');
-  const chips = root.querySelectorAll('.ap-chip');
+  const card = root.querySelector('.ap-card');
+  const chips = Array.from(root.querySelectorAll('.ap-chip'));
+  const ORDER = ['ja', 'en', 'zh-tw', 'ko'];
+
+  function show(lang) {
+    const t = TEXT[lang];
+    if (!t || !nameEl || !descEl) return;
+    nameEl.textContent = t.name;
+    descEl.textContent = t.desc;
+    nameEl.lang = t.lang;
+    descEl.lang = t.lang;
+    root.dataset.current = lang;
+    chips.forEach((c) => {
+      const on = c.dataset.lang === lang;
+      c.classList.toggle('is-active', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  // 自動切り替え
+  let timer = null;
+  let stopped = reduceMotion;
+  function stopAuto() {
+    if (timer) clearInterval(timer);
+    timer = null;
+  }
+  function startAuto() {
+    if (stopped || timer) return;
+    timer = setInterval(() => {
+      const cur = ORDER.indexOf(root.dataset.current || 'en');
+      show(ORDER[(cur + 1) % ORDER.length]);
+    }, 3000);
+  }
+  // 自動切り替えをするときは、日本語から始める（JS なし・動きを減らす設定では、HTML のまま English）。
+  // 自動で切り替わっている間は、読み上げを止める（3 秒おきに読み上げられないように）
+  if (!stopped) {
+    show('ja');
+    if (card) card.setAttribute('aria-live', 'off');
+  }
+
   chips.forEach((chip) => {
     chip.addEventListener('click', () => {
-      const t = TEXT[chip.dataset.lang];
-      if (!t || !nameEl || !descEl) return;
-      nameEl.textContent = t.name;
-      descEl.textContent = t.desc;
-      nameEl.lang = t.lang;
-      descEl.lang = t.lang;
-      chips.forEach((c) => {
-        const on = c === chip;
-        c.classList.toggle('is-active', on);
-        c.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
+      stopped = true;
+      stopAuto();
+      if (card) card.setAttribute('aria-live', 'polite');
+      show(chip.dataset.lang);
     });
   });
+
+  if (!stopped && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => (entry.isIntersecting ? startAuto() : stopAuto()));
+    }, { threshold: 0.5 });
+    io.observe(root);
+  }
 })();
 
 // --- テーマ見本：先頭3枚のあとを折りたたむ（FAQ の「もっと見る」と同じ作り。HTMLには常に全部ある） ---
