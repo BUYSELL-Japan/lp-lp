@@ -46,6 +46,7 @@ def main():
         if im.width < 1280:
             raise SystemExit(f'{hero.name} の幅が 1280 未満です（{im.width}px）')
         save(im, 1280, 720, OUT / 'hero-1280.webp', 76)
+        save(im, 960, 540, OUT / 'hero-960.webp', 75)
         save(im, 640, 360, OUT / 'hero-640.webp', 74)
     for n in range(1, 7):
         p = find(f'food-{n}')
@@ -53,8 +54,9 @@ def main():
             print(f'food-{n}: 元の写真がないので飛ばします')
             continue
         im = Image.open(p).convert('RGB')
-        save(im, 640, 640, OUT / f'food-{n}-640.webp', 72)
-        save(im, 1024, 1024, OUT / f'food-{n}-1024.webp', 70)
+        # 帯の表示は1枚 154〜176px。画素密度 2〜3 の画面まで 400 / 800 で足りる
+        save(im, 400, 400, OUT / f'food-{n}-400.webp', 74)
+        save(im, 800, 800, OUT / f'food-{n}-800.webp', 72)
 
 
 if __name__ == '__main__':

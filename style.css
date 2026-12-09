@@ -136,7 +136,7 @@ body { word-break: auto-phrase; overflow-wrap: break-word; }
 /* ==============================
    料理の帯（スマホは横スクロール、PC は6枚を並べる）
    ============================== */
-.dishes { padding: 24px 0 8px; }
+.dishes { padding: 24px 0 8px; content-visibility: auto; contain-intrinsic-size: auto calc(44vw + 91px); } /* 画面に近づくまで描画を後回し。高さは実測から出した式（CLS を出さない） */
 .dishes-scroller { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; margin: 0 -20px; padding: 4px 20px 12px; scrollbar-width: none; }
 .dishes-scroller::-webkit-scrollbar { display: none; }
 .dishes-list { display: flex; gap: 12px; }
@@ -355,7 +355,7 @@ body { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
   .hero-visual { width: calc(100% - 64px); margin-top: 64px; }
   .hero-photo { aspect-ratio: 2 / 1; }
   .ap-demo { margin-top: clamp(-150px, -12vw, -96px); }
-  .dishes { padding-top: 40px; }
+  .dishes { padding-top: 40px; contain-intrinsic-size: auto calc(28vw + 106px); }
   .dishes-scroller { margin: 0 -32px; padding: 4px 32px 12px; }
   .dish { flex-basis: 28%; }
   .ap-card { padding: 28px 32px; }
@@ -394,6 +394,7 @@ body { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
   .templates-grid { grid-template-columns: repeat(3, 1fr); }
   .dishes-scroller { overflow: visible; margin: 0; padding: 4px 0 12px; }
   .dishes-list { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .dishes { contain-intrinsic-size: auto 287px; }
   .process-steps { grid-template-columns: repeat(4, 1fr); }
 }
 

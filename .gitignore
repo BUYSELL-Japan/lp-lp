@@ -6,3 +6,6 @@ dist/
 
 # ローカル専用コンテキストファイル
 CLAUDE.md
+
+# 写真の元データ（scripts/build-images.py で WebP にしてからコミットする）
+*.jfif
