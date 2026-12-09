@@ -300,6 +300,9 @@
       <a href="#" class="btn btn-primary" onclick="openModal('modal-contact', event)">無料で相談する</a>
     </nav>
   </header><section id="hero">
+    <!-- 背景の青い淡いぼかし（飾り。ゆっくり動く） -->
+    <div class="hero-blobs" aria-hidden="true"><span class="hero-blob hero-blob-1"></span><span class="hero-blob hero-blob-2"></span></div>
+
     <div class="container hero-inner">
       <p class="hero-eyebrow">沖縄発 ─ 全国の飲食店に対応</p>
       <h1>外国人の<wbr>お客さんに、<br>お店の代わりに<wbr>答える<wbr>ページを。</h1>
@@ -314,25 +317,61 @@
       <p class="hero-stripe-note">お申し込み後、店舗情報の登録画面に移動します</p>
     </div>
 
-    <div class="container">
-      <!-- 答えのカード（アンサーページの表示例）。画像は使わず HTML と CSS で描く -->
-      <div class="ap-stage">
-        <div class="ap-demo">
-          <p class="ap-bubble" lang="en">What is this?<span lang="ja">これは何？</span></p>
-          <div class="ap-card" aria-live="polite">
-            <span class="ap-card-tag">MENU</span>
-            <p class="ap-name" lang="en">Sea Grapes &amp; Tofu Salad</p>
-            <p class="ap-desc" lang="en">Popping sea grapes with Okinawan firm tofu.</p>
-          </div>
-          <div class="ap-chips" role="group" aria-label="表示する言語">
-            <button type="button" class="ap-chip" data-lang="ja" aria-pressed="false">日本語</button>
-            <button type="button" class="ap-chip is-active" data-lang="en" aria-pressed="true">English</button>
-            <button type="button" class="ap-chip" data-lang="zh-tw" aria-pressed="false">繁體中文</button>
-            <button type="button" class="ap-chip" data-lang="ko" aria-pressed="false">한국어</button>
-          </div>
-          <p class="ap-label">表示例</p>
-        </div>
+    <div class="hero-visual">
+      <!-- ヒーロー写真。読み込めないときは灰色の面が残る -->
+      <div class="hero-photo">
+        <img src="/images/hero-1280.webp" srcset="/images/hero-640.webp 640w, /images/hero-1280.webp 1280w" sizes="(min-width: 1240px) 1200px, calc(100vw - 40px)" width="1280" height="720" fetchpriority="high" onerror="this.style.opacity=0" alt="外国人観光客の手が、スマホで沖縄の居酒屋のメニューページを見ているところ。木のテーブルに、ゴーヤーチャンプルー、海ぶどう、生ビールが並んでいる">
       </div>
+
+      <!-- 答えのカード（アンサーページの表示例）。写真の下の端に少し重ねる -->
+      <div class="ap-demo">
+        <p class="ap-bubble" lang="en">What is this?<span lang="ja">これは何？</span></p>
+        <div class="ap-card" aria-live="polite">
+          <span class="ap-card-tag">MENU</span>
+          <p class="ap-name" lang="en">Sea Grapes &amp; Tofu Salad</p>
+          <p class="ap-desc" lang="en">Popping sea grapes with Okinawan firm tofu.</p>
+        </div>
+        <div class="ap-chips" role="group" aria-label="表示する言語">
+          <button type="button" class="ap-chip" data-lang="ja" aria-pressed="false">日本語</button>
+          <button type="button" class="ap-chip is-active" data-lang="en" aria-pressed="true">English</button>
+          <button type="button" class="ap-chip" data-lang="zh-tw" aria-pressed="false">繁體中文</button>
+          <button type="button" class="ap-chip" data-lang="ko" aria-pressed="false">한국어</button>
+        </div>
+        <p class="ap-label">表示例</p>
+      </div>
+    </div>
+  </section><section id="dishes" class="dishes">
+    <div class="container">
+      <!-- 料理の帯。写真を足すときは scripts/build-images.py を実行し、li を1つ足す -->
+      <div class="dishes-scroller" tabindex="0" role="region" aria-label="沖縄料理の写真（横にスクロールできます）">
+        <ul class="dishes-list">
+          <li class="dish">
+            <span class="dish-photo"><img src="/images/food-1-640.webp" srcset="/images/food-1-640.webp 640w, /images/food-1-1024.webp 1024w" sizes="(min-width: 960px) 176px, 44vw" width="640" height="640" loading="lazy" decoding="async" onerror="this.style.opacity=0" alt="沖縄そば。三枚肉、かまぼこ、ねぎ、紅しょうがをのせた一杯"></span>
+            <span class="dish-name">沖縄そば</span>
+          </li>
+          <li class="dish">
+            <span class="dish-photo"><img src="/images/food-2-640.webp" srcset="/images/food-2-640.webp 640w, /images/food-2-1024.webp 1024w" sizes="(min-width: 960px) 176px, 44vw" width="640" height="640" loading="lazy" decoding="async" onerror="this.style.opacity=0" alt="ゴーヤーチャンプルー。ゴーヤー、島豆腐、卵、豚肉の炒め物にかつお節"></span>
+            <span class="dish-name">ゴーヤーチャンプルー</span>
+          </li>
+          <li class="dish">
+            <span class="dish-photo"><img src="/images/food-3-640.webp" srcset="/images/food-3-640.webp 640w, /images/food-3-1024.webp 1024w" sizes="(min-width: 960px) 176px, 44vw" width="640" height="640" loading="lazy" decoding="async" onerror="this.style.opacity=0" alt="海ぶどう。小鉢に盛った海ぶどうと、たれの小皿"></span>
+            <span class="dish-name">海ぶどう</span>
+          </li>
+          <li class="dish">
+            <span class="dish-photo"><img src="/images/food-4-640.webp" srcset="/images/food-4-640.webp 640w, /images/food-4-1024.webp 1024w" sizes="(min-width: 960px) 176px, 44vw" width="640" height="640" loading="lazy" decoding="async" onerror="this.style.opacity=0" alt="ラフテー。豚の三枚肉の煮込みに、しょうがとからし"></span>
+            <span class="dish-name">ラフテー</span>
+          </li>
+          <li class="dish">
+            <span class="dish-photo"><img src="/images/food-5-640.webp" srcset="/images/food-5-640.webp 640w, /images/food-5-1024.webp 1024w" sizes="(min-width: 960px) 176px, 44vw" width="640" height="640" loading="lazy" decoding="async" onerror="this.style.opacity=0" alt="タコライス。ご飯にひき肉、チーズ、レタス、トマトをのせた一皿"></span>
+            <span class="dish-name">タコライス</span>
+          </li>
+          <li class="dish">
+            <span class="dish-photo"><img src="/images/food-6-640.webp" srcset="/images/food-6-640.webp 640w, /images/food-6-1024.webp 1024w" sizes="(min-width: 960px) 176px, 44vw" width="640" height="640" loading="lazy" decoding="async" onerror="this.style.opacity=0" alt="ジーマーミ豆腐。甘いたれとおろししょうがをかけた落花生の豆腐"></span>
+            <span class="dish-name">ジーマーミ豆腐</span>
+          </li>
+        </ul>
+      </div>
+      <p class="dishes-note">写真はサンプルです</p>
     </div>
   </section><section id="concept">
     <div class="container">
