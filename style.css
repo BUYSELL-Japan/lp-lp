@@ -2782,7 +2782,7 @@ input:checked + .slider:before {
    HERO（アンサーページ）
    色はロゴの青（--color-primary）だけをアクセントにする。本文は濃い色。
    ============================== */
-.hero-bg-overlay { background: linear-gradient(to right, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.86) 52%, rgba(255,255,255,0.45) 78%, rgba(255,255,255,0.2) 100%); }
+.hero-bg-overlay { background: linear-gradient(to right, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.9) 46%, rgba(255,255,255,0.55) 58%, rgba(255,255,255,0.18) 72%, rgba(255,255,255,0.05) 100%); }
 #hero h1 { text-wrap: balance; color: #0f172a; }
 .hero-eyebrow { font-size: var(--font-size-sm); font-weight: 700; color: var(--color-primary-dark); letter-spacing: 0.04em; margin-bottom: var(--space-4); }
 .hero-contrast { font-size: 1.75rem; font-weight: 800; line-height: 1.45; letter-spacing: -0.01em; color: #1e293b; text-wrap: balance; margin-bottom: var(--space-5); }
@@ -2793,10 +2793,12 @@ input:checked + .slider:before {
 .hero-stripe-note { font-size: 0.8125rem; color: #334155; margin-bottom: 0; letter-spacing: 0.01em; }
 
 /* 答えのカード */
-.ap-demo { position: relative; width: 100%; max-width: 340px; margin-inline: auto; padding-top: 72px; text-align: left; }
-.ap-bubble { position: absolute; top: 0; left: 0; z-index: 2; margin: 0; background: #fff; color: #0f172a; font-size: 1.125rem; font-weight: 800; line-height: 1.3; padding: 10px 18px; border: 1px solid #cbd5e1; border-radius: 18px 18px 18px 4px; box-shadow: var(--shadow-lg); }
+.ap-demo { position: relative; width: 100%; max-width: 392px; margin-inline: auto; padding-top: 60px; text-align: left; }
+.ap-bubble { position: absolute; top: 0; left: 18px; z-index: 2; margin: 0; background: #fff; color: #0f172a; font-size: 1.125rem; font-weight: 800; line-height: 1.3; padding: 10px 18px; border: 1px solid #cbd5e1; border-radius: 18px; box-shadow: var(--shadow-lg); }
+/* しっぽ（スマホの枠の方向＝下向き） */
+.ap-bubble::after { content: ''; position: absolute; left: 44px; bottom: -8px; width: 14px; height: 14px; background: #fff; border-right: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; transform: rotate(45deg); }
 .ap-bubble span { display: block; font-size: 0.8125rem; font-weight: 600; color: #334155; }
-.ap-phone { width: 290px; margin-left: auto; background: #0f172a; border-radius: 40px; padding: 12px; box-shadow: var(--shadow-2xl); }
+.ap-phone { width: 334px; margin-left: auto; background: #0f172a; border-radius: 40px; padding: 12px; box-shadow: var(--shadow-2xl); }
 .ap-screen { background: #fff; border-radius: 30px; padding: 16px 16px 22px; }
 .ap-screen::before { content: ''; display: block; width: 72px; height: 6px; border-radius: 3px; background: #cbd5e1; margin: 0 auto 14px; }
 .ap-label { display: inline-block; font-size: 0.75rem; font-weight: 700; color: #334155; border: 1px solid #94a3b8; border-radius: var(--radius-full); padding: 1px 10px; margin-bottom: 12px; }
@@ -2812,6 +2814,8 @@ input:checked + .slider:before {
 /* 日本語は文節で、韓国語は単語で折り返す（言葉の途中で切らない） */
 #hero h1, .hero-contrast, .hero-lead, .ap-name:lang(ja), .ap-desc:lang(ja) { word-break: auto-phrase; }
 .ap-name:lang(ko), .ap-desc:lang(ko) { word-break: keep-all; }
+/* 繁體中文は句読点の位置で折り返す（「沖繩島豆腐」などを途中で切らない） */
+.ap-name:lang(zh-Hant), .ap-desc:lang(zh-Hant) { word-break: keep-all; }
 
 /* テーマ見本：先頭3枚のあとに「ほかのデザインも見る」 */
 .samples-more-trigger { padding-top: var(--space-10); }
@@ -2827,6 +2831,8 @@ input:checked + .slider:before {
   .hero-lead { font-size: var(--font-size-base); line-height: 1.75; margin-inline: auto; margin-bottom: var(--space-6); }
   .hero-price, .hero-stripe-note { text-align: center; }
   .hero-visual { margin-top: 0; }
-  .ap-demo { padding-top: 76px; }
+  .ap-demo { padding-top: 62px; }
   .ap-phone { margin-inline: auto; width: 280px; }
+  .ap-bubble { left: 14px; }
+  .hero-bg-overlay { background: linear-gradient(to bottom, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.86) 44%, rgba(255,255,255,0.55) 62%, rgba(255,255,255,0.35) 100%); }
 }

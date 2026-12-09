@@ -111,23 +111,13 @@ document.querySelectorAll('.faq-question').forEach(button => {
   });
 });
 
-// --- Mouse Move Parallax (Hero Bubbles & Section Graphics) ---
+// --- Mouse Move Parallax (Section Graphics) ---
 const body = document.querySelector('body');
-const bubbles = document.querySelectorAll('.lang-bubble');
 const ctaCircles = document.querySelectorAll('.cta-bg-elements .circle');
 
 body.addEventListener('mousemove', (e) => {
   const x = e.clientX / window.innerWidth;
   const y = e.clientY / window.innerHeight;
-  
-  // Subtle movement for hero bubbles
-  bubbles.forEach((bubble) => {
-     // different modifier based on element to create depth
-     const mod = bubble.classList.contains('lb-1') ? 15 : 
-                 bubble.classList.contains('lb-2') ? -10 : 20;
-     
-     bubble.style.transform = `translate(${x * mod}px, ${y * mod}px)`;
-  });
 
   // Movement for final CTA background circles
   ctaCircles.forEach((circle, index) => {
