@@ -356,6 +356,70 @@ window.toggleFaqMore = function() {
   }
 };
 
+// --- ヒーローの答えのカード：言語のチップを押すと、その言語の表示例に切り替える ---
+(function initApDemo() {
+  const root = document.querySelector('.ap-demo');
+  if (!root) return;
+  const TEXT = {
+    ja: { name: '海ぶどうと島豆腐のサラダ', desc: '海ぶどうのプチプチした食感と、沖縄の島豆腐。', lang: 'ja' },
+    en: { name: 'Sea Grapes & Tofu Salad', desc: 'Popping sea grapes with Okinawan firm tofu.', lang: 'en' },
+    'zh-tw': { name: '海葡萄島豆腐沙拉', desc: '口感Q彈的海葡萄，搭配沖繩島豆腐。', lang: 'zh-Hant' },
+    ko: { name: '바다포도 섬두부 샐러드', desc: '톡톡 터지는 식감의 바다포도와 오키나와 섬두부.', lang: 'ko' },
+  };
+  const nameEl = root.querySelector('.ap-name');
+  const descEl = root.querySelector('.ap-desc');
+  const chips = root.querySelectorAll('.ap-chip');
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const t = TEXT[chip.dataset.lang];
+      if (!t || !nameEl || !descEl) return;
+      nameEl.textContent = t.name;
+      descEl.textContent = t.desc;
+      nameEl.lang = t.lang;
+      descEl.lang = t.lang;
+      chips.forEach((c) => {
+        const on = c === chip;
+        c.classList.toggle('is-active', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    });
+  });
+})();
+
+// --- テーマ見本：先頭3枚のあとを折りたたむ（FAQ の「もっと見る」と同じ作り。HTMLには常に全部ある） ---
+(function initSamplesExtra() {
+  const extra = document.getElementById('samplesExtra');
+  if (!extra) return;
+  extra.style.maxHeight = '0px';
+  extra.classList.add('collapsed');
+})();
+
+window.toggleSamplesMore = function() {
+  const extra = document.getElementById('samplesExtra');
+  const btn = document.getElementById('samplesMoreBtn');
+  if (!extra || !btn) return;
+  const rest = extra.querySelectorAll('.template-card').length;
+  if (extra.classList.contains('collapsed')) {
+    extra.classList.remove('collapsed');
+    extra.style.maxHeight = extra.scrollHeight + 'px';
+    btn.classList.add('expanded');
+    btn.setAttribute('aria-expanded', 'true');
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m18 15-6-6-6 6"/></svg> 閉じる';
+    extra.addEventListener('transitionend', () => {
+      if (!extra.classList.contains('collapsed')) extra.style.maxHeight = 'none';
+    }, { once: true });
+  } else {
+    extra.style.maxHeight = extra.scrollHeight + 'px';
+    requestAnimationFrame(() => {
+      extra.style.maxHeight = '0px';
+      extra.classList.add('collapsed');
+    });
+    btn.classList.remove('expanded');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg> ほかのデザインも見る（残り' + rest + '）';
+  }
+};
+
 // 調査レポート（survey.neural-seeds.com）へのリンクのクリックを計測する（GA4・Clarity）
 document.addEventListener('click', (e) => {
   const link = e.target.closest('a[data-survey-link]');

@@ -309,22 +309,13 @@
     
     <div class="container hero-container">
       <div class="hero-content" data-aos="fade-up">
-        <div class="hero-badge pulse-anim">
-          <span class="badge-icon">✨</span>
-          <span>まずは無料相談から</span>
-        </div>
+        <p class="hero-eyebrow">沖縄発 ─ 全国の飲食店に対応</p>
 
         <h1>外国人のお客さんに、<br>言葉が伝わらない。</h1>
 
-        <p class="hero-nationwide-badge">
-          <span class="nationwide-icon">🗾</span>
-          沖縄発 ─ 全国の飲食店に対応
-        </p>
+        <p class="hero-contrast">ホームページは、チラシ。<br>アンサーページ（AP）は、<em class="hero-accent">店員</em>。</p>
 
-        <p class="hero-subtitle" style="margin-bottom: var(--space-4);">お店の代わりに答える「アンサーページ」を、日本語を入れるだけで作れます。</p>
-        <p class="hero-subtitle" style="font-size: clamp(1.15rem, 5vw, var(--font-size-2xl)); font-weight: 800; line-height: 1.5; color: var(--color-text); margin-bottom: var(--space-4);">ホームページは、チラシ。<br>アンサーページ（AP）は、店員。</p>
-        <p class="hero-subtitle" style="margin-bottom: var(--space-4);">「これは何？」「いくら？」「どこ？」。外国人のお客さんの問いに、英語・韓国語・繁体字で、お店の代わりに答えます。</p>
-        <p class="hero-subtitle" style="font-size: var(--font-size-sm);">初期費用¥49,800＋月額¥1,980（税込）</p>
+        <p class="hero-lead">「これは何？」「いくら？」「どこ？」に、お店の代わりに答えます。日本語を入れるだけ。英語・韓国語・繁体字のページを、AIが作ります。</p>
 
         <div class="hero-actions">
   <a href="https://register.global-reaches.com/" class="btn btn-primary btn-lg btn-glow-effect checkout-btn-class">
@@ -332,47 +323,28 @@
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
   </a>
 </div>
+        <p class="hero-price">初期費用¥49,800＋月額¥1,980（税込）</p>
         <p class="hero-stripe-note">お申し込み後、店舗情報の登録画面に移動します</p>
-
-        <div class="hero-stats glassmorphism">
-          <div class="stat">
-            <span class="stat-value">4<span class="text-sm">言語</span></span>
-            <span class="stat-label">AI自動翻訳対応</span>
-          </div>
-          <div class="stat-divider"></div>
-          <div class="stat">
-            <span class="stat-value">¥49,800</span>
-            <span class="stat-label">（税込）</span>
-          </div>
-          <div class="stat-divider"></div>
-          <div class="stat">
-            <span class="stat-value">即時<span class="text-sm"></span></span>
-            <span class="stat-label">自動生成・公開</span>
-          </div>
-        </div>
       </div>
 
       <div class="hero-visual" data-aos="fade-left" data-aos-delay="200">
-        <div class="hero-image-wrapper">
-          <img src="/images/device-mockup.png" alt="Landy 制作イメージ" class="hero-main-img float-anim">
-          
-          <!-- 言語の浮遊バッジ -->
-          <div class="lang-bubbles">
-            <div class="lang-bubble lb-1">
-              <img src="https://flagcdn.com/w40/us.png" alt="English">
-              <span>English</span>
-            </div>
-            <div class="lang-bubble lb-2">
-              <img src="https://flagcdn.com/w40/kr.png" alt="Korean">
-              <span>한국어</span>
-            </div>
-            <div class="lang-bubble lb-3">
-              <img src="https://flagcdn.com/w40/tw.png" alt="Traditional Chinese">
-              <span>繁體中文</span>
-            </div>
-            <div class="lang-bubble lb-4">
-              <img src="https://flagcdn.com/w40/jp.png" alt="Japanese">
-              <span>日本語</span>
+        <!-- 答えのカード（アンサーページの表示例）。画像は使わず HTML と CSS で描く -->
+        <div class="ap-demo">
+          <p class="ap-bubble" lang="en">What is this?<span lang="ja">これは何？</span></p>
+          <div class="ap-phone">
+            <div class="ap-screen">
+              <span class="ap-label">表示例</span>
+              <div class="ap-chips" role="group" aria-label="表示する言語">
+                <button type="button" class="ap-chip" data-lang="ja" aria-pressed="false">日本語</button>
+                <button type="button" class="ap-chip is-active" data-lang="en" aria-pressed="true">English</button>
+                <button type="button" class="ap-chip" data-lang="zh-tw" aria-pressed="false">繁體中文</button>
+                <button type="button" class="ap-chip" data-lang="ko" aria-pressed="false">한국어</button>
+              </div>
+              <div class="ap-card" aria-live="polite">
+                <span class="ap-card-tag">MENU</span>
+                <p class="ap-name" lang="en">Sea Grapes &amp; Tofu Salad</p>
+                <p class="ap-desc" lang="en">Popping sea grapes with Okinawan firm tofu.</p>
+              </div>
             </div>
           </div>
         </div>
@@ -511,6 +483,19 @@
             <button class="btn btn-primary btn-sm template-select-btn" onclick="selectTemplate('theme3')">このテーマを選ぶ</button>
           </div>
         </div>
+
+      </div><!-- /.templates-grid（先頭3枚） -->
+
+      <!-- ほかのデザインも見るボタン：FAQ の「もっと見る」と同じ作り（HTMLには残り11枚も常に存在） -->
+      <div class="faq-more-trigger samples-more-trigger" id="samplesMoreTrigger">
+        <button type="button" class="btn-faq-more" id="samplesMoreBtn" onclick="toggleSamplesMore()" aria-controls="samplesExtra" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"></path></svg>
+          ほかのデザインも見る（残り11）
+        </button>
+      </div>
+
+      <div class="samples-extra" id="samplesExtra">
+      <div class="templates-grid samples-grid samples-grid-extra">
 
         <!-- Theme 4: Tropical -->
         <div class="template-card sample-card" data-theme="theme4">
@@ -754,7 +739,8 @@
           </div>
         </div>
 
-      </div><!-- /.templates-grid -->
+      </div><!-- /.templates-grid（残り11枚） -->
+      </div><!-- /.samples-extra -->
 
     </div>
   </section><section id="solution-section" style="background: var(--color-bg);">
