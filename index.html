@@ -327,9 +327,14 @@
       <div class="ap-demo">
         <p class="ap-bubble" lang="en">What is this?<span lang="ja">これは何？</span></p>
         <div class="ap-card" aria-live="polite">
-          <span class="ap-card-tag">MENU</span>
-          <p class="ap-name" lang="en">Sea Grapes &amp; Tofu Salad</p>
-          <p class="ap-desc" lang="en">Popping sea grapes with Okinawan firm tofu.</p>
+          <div class="ap-card-head">
+            <span class="ap-photo"><img src="/images/food-1-400.webp" srcset="/images/food-1-400.webp 400w, /images/food-1-800.webp 800w" sizes="(min-width: 960px) 176px, (min-width: 768px) 28vw, 44vw" width="400" height="400" decoding="async" onerror="this.style.opacity=0" alt=""></span>
+            <div class="ap-card-title">
+              <span class="ap-card-tag">MENU</span>
+              <p class="ap-name" lang="en">Okinawa Soba</p>
+            </div>
+          </div>
+          <p class="ap-desc" lang="en">Okinawa's local noodle soup, topped with tender braised pork belly in a gentle bonito broth.</p>
         </div>
         <div class="ap-chips" role="group" aria-label="表示する言語">
           <button type="button" class="ap-chip" data-lang="ja" aria-pressed="false">日本語</button>
@@ -343,35 +348,47 @@
   </section><section id="dishes" class="dishes">
     <div class="container">
       <!-- 料理の帯。写真を足すときは scripts/build-images.py を実行し、li を1つ足す -->
-      <div class="dishes-scroller" tabindex="0" role="region" aria-label="沖縄料理の写真（横にスクロールできます）">
+      <div class="dishes-scroller" tabindex="0" role="region" aria-label="沖縄料理の写真。押すと、上の表示例がその料理に変わります（横にスクロールできます）">
         <ul class="dishes-list">
           <li class="dish">
-            <span class="dish-photo"><img src="/images/food-1-400.webp" srcset="/images/food-1-400.webp 400w, /images/food-1-800.webp 800w" sizes="(min-width: 960px) 176px, (min-width: 768px) 28vw, 44vw" width="400" height="400" loading="lazy" decoding="async" onerror="this.style.opacity=0" alt="沖縄そば。三枚肉、かまぼこ、ねぎ、紅しょうがをのせた一杯"></span>
-            <span class="dish-name">沖縄そば</span>
+            <button type="button" class="dish-btn" data-dish="1" aria-pressed="true">
+              <span class="dish-photo"><img src="/images/food-1-400.webp" srcset="/images/food-1-400.webp 400w, /images/food-1-800.webp 800w" sizes="(min-width: 960px) 176px, (min-width: 768px) 28vw, 44vw" width="400" height="400" loading="lazy" decoding="async" onerror="this.style.opacity=0" alt="沖縄そば。三枚肉、かまぼこ、ねぎ、紅しょうがをのせた一杯"></span>
+              <span class="dish-name">沖縄そば</span>
+            </button>
           </li>
           <li class="dish">
-            <span class="dish-photo"><img src="/images/food-2-400.webp" srcset="/images/food-2-400.webp 400w, /images/food-2-800.webp 800w" sizes="(min-width: 960px) 176px, (min-width: 768px) 28vw, 44vw" width="400" height="400" loading="lazy" decoding="async" onerror="this.style.opacity=0" alt="ゴーヤーチャンプルー。ゴーヤー、島豆腐、卵、豚肉の炒め物にかつお節"></span>
-            <span class="dish-name">ゴーヤーチャンプルー</span>
+            <button type="button" class="dish-btn" data-dish="2" aria-pressed="false">
+              <span class="dish-photo"><img src="/images/food-2-400.webp" srcset="/images/food-2-400.webp 400w, /images/food-2-800.webp 800w" sizes="(min-width: 960px) 176px, (min-width: 768px) 28vw, 44vw" width="400" height="400" loading="lazy" decoding="async" onerror="this.style.opacity=0" alt="ゴーヤーチャンプルー。ゴーヤー、島豆腐、卵、豚肉の炒め物にかつお節"></span>
+              <span class="dish-name">ゴーヤーチャンプルー</span>
+            </button>
           </li>
           <li class="dish">
-            <span class="dish-photo"><img src="/images/food-3-400.webp" srcset="/images/food-3-400.webp 400w, /images/food-3-800.webp 800w" sizes="(min-width: 960px) 176px, (min-width: 768px) 28vw, 44vw" width="400" height="400" loading="lazy" decoding="async" onerror="this.style.opacity=0" alt="海ぶどう。小鉢に盛った海ぶどうと、たれの小皿"></span>
-            <span class="dish-name">海ぶどう</span>
+            <button type="button" class="dish-btn" data-dish="3" aria-pressed="false">
+              <span class="dish-photo"><img src="/images/food-3-400.webp" srcset="/images/food-3-400.webp 400w, /images/food-3-800.webp 800w" sizes="(min-width: 960px) 176px, (min-width: 768px) 28vw, 44vw" width="400" height="400" loading="lazy" decoding="async" onerror="this.style.opacity=0" alt="海ぶどう。小鉢に盛った海ぶどうと、たれの小皿"></span>
+              <span class="dish-name">海ぶどう</span>
+            </button>
           </li>
           <li class="dish">
-            <span class="dish-photo"><img src="/images/food-4-400.webp" srcset="/images/food-4-400.webp 400w, /images/food-4-800.webp 800w" sizes="(min-width: 960px) 176px, (min-width: 768px) 28vw, 44vw" width="400" height="400" loading="lazy" decoding="async" onerror="this.style.opacity=0" alt="ラフテー。豚の三枚肉の煮込みに、しょうがとからし"></span>
-            <span class="dish-name">ラフテー</span>
+            <button type="button" class="dish-btn" data-dish="4" aria-pressed="false">
+              <span class="dish-photo"><img src="/images/food-4-400.webp" srcset="/images/food-4-400.webp 400w, /images/food-4-800.webp 800w" sizes="(min-width: 960px) 176px, (min-width: 768px) 28vw, 44vw" width="400" height="400" loading="lazy" decoding="async" onerror="this.style.opacity=0" alt="ラフテー。豚の三枚肉の煮込みに、しょうがとからし"></span>
+              <span class="dish-name">ラフテー</span>
+            </button>
           </li>
           <li class="dish">
-            <span class="dish-photo"><img src="/images/food-5-400.webp" srcset="/images/food-5-400.webp 400w, /images/food-5-800.webp 800w" sizes="(min-width: 960px) 176px, (min-width: 768px) 28vw, 44vw" width="400" height="400" loading="lazy" decoding="async" onerror="this.style.opacity=0" alt="タコライス。ご飯にひき肉、チーズ、レタス、トマトをのせた一皿"></span>
-            <span class="dish-name">タコライス</span>
+            <button type="button" class="dish-btn" data-dish="5" aria-pressed="false">
+              <span class="dish-photo"><img src="/images/food-5-400.webp" srcset="/images/food-5-400.webp 400w, /images/food-5-800.webp 800w" sizes="(min-width: 960px) 176px, (min-width: 768px) 28vw, 44vw" width="400" height="400" loading="lazy" decoding="async" onerror="this.style.opacity=0" alt="タコライス。ご飯にひき肉、チーズ、レタス、トマトをのせた一皿"></span>
+              <span class="dish-name">タコライス</span>
+            </button>
           </li>
           <li class="dish">
-            <span class="dish-photo"><img src="/images/food-6-400.webp" srcset="/images/food-6-400.webp 400w, /images/food-6-800.webp 800w" sizes="(min-width: 960px) 176px, (min-width: 768px) 28vw, 44vw" width="400" height="400" loading="lazy" decoding="async" onerror="this.style.opacity=0" alt="ジーマーミ豆腐。甘いたれとおろししょうがをかけた落花生の豆腐"></span>
-            <span class="dish-name">ジーマーミ豆腐</span>
+            <button type="button" class="dish-btn" data-dish="6" aria-pressed="false">
+              <span class="dish-photo"><img src="/images/food-6-400.webp" srcset="/images/food-6-400.webp 400w, /images/food-6-800.webp 800w" sizes="(min-width: 960px) 176px, (min-width: 768px) 28vw, 44vw" width="400" height="400" loading="lazy" decoding="async" onerror="this.style.opacity=0" alt="ジーマーミ豆腐。甘いたれとおろししょうがをかけた落花生の豆腐"></span>
+              <span class="dish-name">ジーマーミ豆腐</span>
+            </button>
           </li>
         </ul>
       </div>
-      <p class="dishes-note">写真はサンプルです</p>
+      <p class="dishes-note">料理をタップして、試せます。写真と文章はサンプルです</p>
     </div>
   </section><section id="concept">
     <div class="container">

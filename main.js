@@ -283,40 +283,89 @@ window.toggleFaqMore = function() {
   }
 };
 
-// --- ヒーローの答えのカード：言語のボタンを押すと、その言語の表示例に切り替える ---
-// 画面に入ったら、日本語→English→繁體中文→한국어 の順に 3 秒おきに自動で切り替える。
-// ボタンを押したら自動切り替えは止める。動きを減らす設定のときは自動切り替えをしない。
+// --- ヒーローの答えのカード：料理の帯の写真を押すとその料理に、言語のボタンを押すとその言語に切り替える ---
+// 最初は 沖縄そば・English（HTML のまま。JS なしでも読める）。
+// 画面に入ったら、English→繁體中文→한국어→日本語 の順に 3 秒おきに言語を自動で切り替える。
+// 料理か言語のボタンを1回でも押したら、自動切り替えは止める。動きを減らす設定のときは自動切り替えをしない。
 (function initApDemo() {
   const root = document.querySelector('.ap-demo');
   if (!root) return;
-  const TEXT = {
-    ja: { name: '海ぶどうと島豆腐のサラダ', desc: '海ぶどうのプチプチした食感と、沖縄の島豆腐。', lang: 'ja' },
-    en: { name: 'Sea Grapes & Tofu Salad', desc: 'Popping sea grapes with Okinawan firm tofu.', lang: 'en' },
-    'zh-tw': { name: '海葡萄島豆腐沙拉', desc: '口感Q彈的海葡萄，搭配沖繩島豆腐。', lang: 'zh-Hant' },
-    ko: { name: '바다포도 섬두부 샐러드', desc: '톡톡 터지는 식감의 바다포도와 오키나와 섬두부.', lang: 'ko' },
+  // 写真と文章はサンプル（​ は、名前を折り返してよい位置）。料理の番号は、帯の data-dish と画像 /images/food-<番号>-*.webp に合わせる
+  const DISHES = {
+    1: {
+      ja: ['沖縄そば', 'やわらかい三枚肉をのせた、沖縄の郷土そば。かつおだしのやさしいスープ。'],
+      en: ['Okinawa Soba', "Okinawa's local noodle soup, topped with tender braised pork belly in a gentle bonito broth."],
+      'zh-tw': ['沖繩麵', '沖繩在地湯麵，鋪上軟嫩的三層肉，搭配柴魚高湯的溫和湯頭。'],
+      ko: ['오키나와 소바', '부드러운 삼겹살 조림을 올린 오키나와 향토 국수. 가쓰오부시 국물이 순해요.'],
+    },
+    2: {
+      ja: ['ゴーヤー​チャンプルー', 'ゴーヤーと島豆腐、卵を炒めた、沖縄の家庭料理。ほろ苦さが、くせになります。'],
+      en: ['Goya Champuru', 'A stir-fry of bitter melon, Okinawan tofu and egg. A home-style classic with a pleasant bitterness.'],
+      'zh-tw': ['苦瓜炒什錦', '以苦瓜、島豆腐和雞蛋快炒的沖繩家常菜，微苦的滋味讓人上癮。'],
+      ko: ['고야 참프루', '여주, 섬두부, 달걀을 볶은 오키나와 가정식. 은은한 쓴맛이 매력이에요.'],
+    },
+    3: {
+      ja: ['海ぶどう', 'プチプチとはじける食感の、沖縄の海藻。たれをつけて食べます。'],
+      en: ['Sea Grapes (Umibudo)', 'Okinawan seaweed with a popping texture. Dip it in the sauce.'],
+      'zh-tw': ['海葡萄', '口感Q彈、會在嘴裡爆開的沖繩海藻，沾醬享用。'],
+      ko: ['바다포도 (우미부도)', '톡톡 터지는 식감의 오키나와 해초. 소스에 찍어 드세요.'],
+    },
+    4: {
+      ja: ['ラフテー', '泡盛と醤油でじっくり煮込んだ、とろける豚の角煮。'],
+      en: ['Rafute (Braised Pork Belly)', 'Pork belly slowly simmered in awamori and soy sauce until melt-in-your-mouth tender.'],
+      'zh-tw': ['滷五花肉(Rafute)', '以泡盛與醬油慢火燉煮，入口即化的沖繩滷五花肉。'],
+      ko: ['라후테 (오키나와식 돼지고기 조림)', '아와모리와 간장으로 오래 졸여 입에서 녹는 돼지고기 조림.'],
+    },
+    5: {
+      ja: ['タコライス', 'スパイスをきかせたひき肉と野菜をごはんにのせた、沖縄生まれの一皿。'],
+      en: ['Taco Rice', 'A dish born in Okinawa: spiced ground meat and fresh vegetables over rice.'],
+      'zh-tw': ['塔可飯', '誕生於沖繩的料理，香料絞肉與新鮮蔬菜鋪在白飯上。'],
+      ko: ['타코라이스', '향신료로 맛을 낸 다진 고기와 채소를 밥 위에 올린, 오키나와에서 태어난 요리.'],
+    },
+    6: {
+      ja: ['ジーマーミ豆腐', '落花生で作る、もちもちのなめらかな豆腐。甘いたれで食べます。'],
+      en: ['Jimami Tofu (Peanut Tofu)', 'Smooth, chewy tofu made from peanuts, served with a sweet sauce.'],
+      'zh-tw': ['花生豆腐(Jimami)', '以花生製成、Q彈滑順的豆腐，淋上甜醬享用。'],
+      ko: ['지마미 두부 (땅콩 두부)', '땅콩으로 만든 쫀득하고 부드러운 두부. 달콤한 소스와 함께 먹어요.'],
+    },
   };
-  const nameEl = root.querySelector('.ap-name');
-  const descEl = root.querySelector('.ap-desc');
-  const card = root.querySelector('.ap-card');
-  const chips = Array.from(root.querySelectorAll('.ap-chip'));
+  const LANG_ATTR = { ja: 'ja', en: 'en', 'zh-tw': 'zh-Hant', ko: 'ko' };
   const ORDER = ['ja', 'en', 'zh-tw', 'ko'];
 
-  function show(lang) {
-    const t = TEXT[lang];
+  const nameEl = root.querySelector('.ap-name');
+  const descEl = root.querySelector('.ap-desc');
+  const photoEl = root.querySelector('.ap-photo img');
+  const card = root.querySelector('.ap-card');
+  const chips = Array.from(root.querySelectorAll('.ap-chip'));
+  const dishBtns = Array.from(document.querySelectorAll('.dish-btn'));
+  let curDish = '1';
+  let curLang = 'en';
+
+  function render() {
+    const t = DISHES[curDish] && DISHES[curDish][curLang];
     if (!t || !nameEl || !descEl) return;
-    nameEl.textContent = t.name;
-    descEl.textContent = t.desc;
-    nameEl.lang = t.lang;
-    descEl.lang = t.lang;
-    root.dataset.current = lang;
+    nameEl.textContent = t[0];
+    descEl.textContent = t[1];
+    nameEl.lang = LANG_ATTR[curLang];
+    descEl.lang = LANG_ATTR[curLang];
     chips.forEach((c) => {
-      const on = c.dataset.lang === lang;
+      const on = c.dataset.lang === curLang;
       c.classList.toggle('is-active', on);
       c.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
   }
 
-  // 自動切り替え
+  // 写真は、帯の画像と同じ srcset・sizes にする（同じファイルが選ばれるので、新しくダウンロードしない）
+  function setPhoto(btn) {
+    const src = btn.querySelector('img');
+    if (!photoEl || !src) return;
+    photoEl.style.opacity = '';
+    photoEl.setAttribute('srcset', src.getAttribute('srcset'));
+    photoEl.setAttribute('sizes', src.getAttribute('sizes'));
+    photoEl.setAttribute('src', src.getAttribute('src'));
+  }
+
+  // 自動切り替え（言語だけ）
   let timer = null;
   let stopped = reduceMotion;
   function stopAuto() {
@@ -326,23 +375,43 @@ window.toggleFaqMore = function() {
   function startAuto() {
     if (stopped || timer) return;
     timer = setInterval(() => {
-      const cur = ORDER.indexOf(root.dataset.current || 'en');
-      show(ORDER[(cur + 1) % ORDER.length]);
+      curLang = ORDER[(ORDER.indexOf(curLang) + 1) % ORDER.length];
+      render();
     }, 3000);
   }
-  // 自動切り替えをするときは、日本語から始める（JS なし・動きを減らす設定では、HTML のまま English）。
-  // 自動で切り替わっている間は、読み上げを止める（3 秒おきに読み上げられないように）
-  if (!stopped) {
-    show('ja');
-    if (card) card.setAttribute('aria-live', 'off');
+  // 見る人が押したら、自動切り替えを止めて、読み上げを戻す
+  function userTook() {
+    stopped = true;
+    stopAuto();
+    if (card) card.setAttribute('aria-live', 'polite');
   }
+  // 自動で切り替わっている間は、読み上げを止める（3 秒おきに読み上げられないように）
+  if (!stopped && card) card.setAttribute('aria-live', 'off');
 
   chips.forEach((chip) => {
     chip.addEventListener('click', () => {
-      stopped = true;
-      stopAuto();
-      if (card) card.setAttribute('aria-live', 'polite');
-      show(chip.dataset.lang);
+      userTook();
+      curLang = chip.dataset.lang;
+      render();
+    });
+  });
+
+  dishBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      userTook();
+      curDish = btn.dataset.dish;
+      dishBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      setPhoto(btn);
+      render();
+      // カードが画面から外れているときだけ、見える位置まで動かす（ヘッダーと下の固定ボタンの分を除く）
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      const top = header ? header.offsetHeight : 0;
+      const cta = document.querySelector('.sp-cta');
+      const bottom = window.innerHeight - (cta && getComputedStyle(cta).display !== 'none' ? cta.offsetHeight : 0);
+      if (r.top < top || r.bottom > bottom) {
+        card.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+      }
     });
   });
 

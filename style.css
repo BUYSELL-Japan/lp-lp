@@ -121,11 +121,15 @@ body { word-break: auto-phrase; overflow-wrap: break-word; }
 .ap-bubble span { display: block; font-size: 13px; font-weight: 500; color: var(--sub); margin-top: 2px; }
 /* しっぽ（下の答えカードの方向） */
 .ap-bubble::after { content: ''; position: absolute; left: 28px; bottom: -7px; width: 14px; height: 14px; background: var(--white); transform: rotate(45deg); border-bottom-right-radius: 3px; }
-.ap-card { background: var(--white); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: 24px; min-height: 168px; }
+.ap-card { background: var(--white); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: 24px; min-height: 244px; } /* 6品×4言語でいちばん高いときに合わせる（切り替えで下の言語ボタンが動かないように。実測 最大243px） */
+.ap-card-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.ap-photo { flex: 0 0 72px; width: 72px; height: 72px; border-radius: 12px; overflow: hidden; background: var(--gray); }
+.ap-photo img { width: 100%; height: 100%; object-fit: cover; color: transparent; }
+.ap-card-title { min-width: 0; }
 .ap-card-tag { display: block; color: var(--blue); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; margin-bottom: 8px; }
-.ap-name { font-size: 22px; font-weight: 700; line-height: 1.35; color: var(--ink); margin-bottom: 8px; }
+.ap-name { font-size: 22px; font-weight: 700; line-height: 1.35; color: var(--ink); }
 .ap-desc { font-size: 16px; line-height: 1.7; color: var(--sub); }
-.ap-name:lang(ko), .ap-desc:lang(ko), .ap-name:lang(zh-Hant), .ap-desc:lang(zh-Hant) { word-break: keep-all; }
+.ap-name:lang(ko), .ap-desc:lang(ko) { word-break: keep-all; } /* 韓国語は語の途中で折り返さない。繁體中文はふつうの折り返し */
 .ap-name:lang(ja), .ap-desc:lang(ja) { word-break: auto-phrase; }
 .ap-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 20px; }
 .ap-chip { min-height: 44px; padding: 0 12px; border-radius: 980px; background: var(--white); border: 1px solid var(--line); font-size: 15px; font-weight: 600; color: var(--ink); transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
@@ -141,7 +145,10 @@ body { word-break: auto-phrase; overflow-wrap: break-word; }
 .dishes-scroller::-webkit-scrollbar { display: none; }
 .dishes-list { display: flex; gap: 12px; }
 .dish { flex: 0 0 44%; min-width: 0; scroll-snap-align: start; }
-.dish-photo { display: block; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: var(--gray); }
+.dish-btn { display: block; width: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: center; cursor: pointer; border-radius: 16px; -webkit-tap-highlight-color: transparent; }
+.dish-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.dish-photo { position: relative; display: block; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: var(--gray); }
+.dish-btn[aria-pressed="true"] .dish-photo::after { content: ''; position: absolute; inset: 0; border: 3px solid var(--blue); border-radius: inherit; pointer-events: none; } /* 選んでいる料理。枠は内側に描くので、大きさは変わらない */
 .dish img { width: 100%; height: 100%; object-fit: cover; color: transparent; }
 .dish-name { display: block; margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--ink); text-align: center; }
 .dishes-note { margin-top: 8px; font-size: 12px; color: var(--sub); text-align: center; }
@@ -360,6 +367,7 @@ body { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
   .dish { flex-basis: 28%; }
   .ap-card { padding: 28px 32px; }
   .ap-name { font-size: 26px; }
+  .ap-photo { flex-basis: 88px; width: 88px; height: 88px; }
   .ap-desc { font-size: 17px; }
   #concept { padding: 180px 0; }
   .concept-title { font-size: clamp(36px, 5.6vw, 64px); line-height: 1.25; }
