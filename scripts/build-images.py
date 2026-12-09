@@ -1,4 +1,4 @@
-"""ヒーロー写真と料理写真を WebP に変換して public/images/ に書き出す。
+"""ヒーロー写真と料理写真を WebP に変換して images/ に書き出す。
 
 使い方（リポジトリの直下で）:  python scripts/build-images.py
 元の写真は images/ に置く（hero.* と food-1.* 〜 food-6.*。拡張子は jpg / jpeg / jfif / png のどれでもよい）。
@@ -9,7 +9,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'images'
-OUT = ROOT / 'public' / 'images'
+OUT = ROOT / 'images'  # Cloudflare Pages はリポジトリをそのまま配信するので、/images/ はこのフォルダ
 EXTS = ('.jpg', '.jpeg', '.jfif', '.png')
 
 
