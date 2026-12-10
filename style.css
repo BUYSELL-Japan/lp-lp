@@ -162,6 +162,7 @@ body { word-break: auto-phrase; overflow-wrap: break-word; }
 .concept-l2 { color: var(--ink); }
 .concept-accent { font-style: normal; color: var(--blue); }
 .concept-lead { font-size: 17px; line-height: 1.85; color: var(--sub); max-width: 34em; margin: 28px auto 0; }
+.concept-note { font-size: 13px; line-height: 1.8; color: var(--sub); max-width: 40em; margin: 20px auto 0; }
 
 /* ==============================
    PAIN POINTS
@@ -372,6 +373,7 @@ body { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
   #concept { padding: 180px 0; }
   .concept-title { font-size: clamp(36px, 5.6vw, 64px); line-height: 1.25; }
   .concept-lead { font-size: 21px; margin-top: 36px; }
+  .concept-note { font-size: 14px; margin-top: 24px; }
   .pain-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
   .pain-card, .survey-card { padding: 32px; }
   .survey-card { margin-top: 20px; }

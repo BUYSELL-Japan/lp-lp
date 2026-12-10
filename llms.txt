@@ -77,4 +77,4 @@ A: はい、全国どこからでもご利用いただけます。東京・大�
 - **メール**: hello@neural-seeds.com
 - **LINE**: https://lin.ee/pWA8Dks
 - **FAQ**: https://webdesign.neural-seeds.com/#faq
-- **お問い合わせ**: https://webdesign.neural-seeds.com/#contact
+- **お問い合わせ**: https://webdesign.neural-seeds.com/#final-cta
