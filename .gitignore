@@ -9,3 +9,9 @@ CLAUDE.md
 
 # 写真の元データ（scripts/build-images.py で WebP にしてからコミットする）
 *.jfif
+
+# 動画の元データ（圧縮してから videos/ に入れてコミットする）
+landy-intro-final-web.mp4
+*.mov
+*-raw.mp4
+*-src.mp4
