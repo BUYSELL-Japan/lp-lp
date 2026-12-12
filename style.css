@@ -143,6 +143,14 @@ body { word-break: auto-phrase; overflow-wrap: break-word; }
 .video-section { padding: 64px 0 32px; }
 .video-frame { max-width: 720px; margin: 0 auto; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #0b1f3a; }
 .video-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.video-caption { max-width: 720px; margin: 20px auto 0; font-size: 17px; line-height: 1.75; color: var(--sub); }
+.video-transcript { max-width: 720px; margin: 16px auto 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.video-transcript summary { min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 10px 0; font-size: 15px; font-weight: 600; color: var(--blue); cursor: pointer; list-style: none; }
+.video-transcript summary::-webkit-details-marker { display: none; }
+.video-transcript summary::before { content: "+"; display: inline-block; width: 1em; text-align: center; font-size: 18px; line-height: 1; }
+.video-transcript[open] summary::before { content: "−"; }
+.video-transcript ol { margin: 0; padding: 0 0 16px 1.5em; list-style: decimal; font-size: 15px; line-height: 1.75; color: var(--sub); }
+.video-transcript li + li { margin-top: 8px; }
 
 /* ==============================
    料理の帯（スマホは横スクロール、PC は6枚を並べる）
