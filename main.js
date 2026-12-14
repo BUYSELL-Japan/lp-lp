@@ -279,7 +279,7 @@ window.toggleFaqMore = function() {
       extra.classList.add('collapsed');
     });
     btn.classList.remove('expanded');
-    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg> もっと見る（残り8問）';
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg> もっと見る（残り10問）';
   }
 };
 
